@@ -1,0 +1,8514 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unity SDK for Desktop, Xbox, PlayStation 4/5, and Nintendo Switch.">
+      
+      
+      
+        <link rel="canonical" href="https://upscaleweevil.github.io/ups-docs/0.2/manual/Core/LocalMultiplayer/">
+      
+      
+        <link rel="prev" href="../Input/">
+      
+      
+        <link rel="next" href="../Saves/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>Local Multiplayer - UpscaleSDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/timeago.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#local-multiplayer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="UpscaleSDK" class="md-header__button md-logo" aria-label="UpscaleSDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UpscaleSDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Local Multiplayer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/UpscaleWeevil/ups-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    UpscaleWeevil/ups-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="UpscaleSDK" class="md-nav__button md-logo" aria-label="UpscaleSDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    UpscaleSDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/UpscaleWeevil/ups-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    UpscaleWeevil/ups-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What Is Upscale SDK?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../unity-compatibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unity Compatibility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../upgrading/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrading
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Manual
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Manual
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Core
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Core
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Startup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Startup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Local Multiplayer
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Local Multiplayer
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Features
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-player-max-players-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single player (Max Players = 1)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-players-max-players-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Several players (Max Players &gt; 1)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Join rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#players-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Players API
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Players API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removing-a-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      Removing a player
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-player-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per-player input
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Per-player input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#action-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Action sets
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Static API
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controller-model-and-face-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      Controller model and face buttons
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#every-player-at-once-inputplayerany" class="md-nav__link">
+    <span class="md-ellipsis">
+      Every player at once - InputPlayer.Any
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vibration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gamepad-loss-and-reconnection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gamepad loss and reconnection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Menus
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glyphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Glyphs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accounts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Saves/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Saves
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UI/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Validator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Logging/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logging
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Platform
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Platform
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Platform/Desktop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Desktop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Platform/Xbox/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Xbox
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Platform/PS4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation 4
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Platform/PS5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation 5
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Platform/Switch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Nintendo Switch
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Samples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Samples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../samples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../samples/input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../samples/saves/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Saves
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../samples/ui/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Index
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Core
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            Core
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Platform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/PlatformProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlatformProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/RuntimeBootstrap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RuntimeBootstrap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UpscaleSDKVersion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UpscaleSDKVersion
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_5" id="__nav_4_2_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Configuration/ConfigurationProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ConfigurationProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Configuration/UpscaleSDKConfig/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UpscaleSDKConfig
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6" id="__nav_4_2_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Input
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            Input
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1" id="__nav_4_2_6_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            Runtime
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_1" id="__nav_4_2_6_1_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    ActionsSet
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            ActionsSet
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/InputActionsSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InputActionsSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_1_2" id="__nav_4_2_6_1_1_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Builders
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            Builders
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Builders/InputSetBuilder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InputSetBuilder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_1_3" id="__nav_4_2_6_1_1_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Default
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            Default
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Default/BaseGamepadActionSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BaseGamepadActionSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Default/BaseKeyboardActionSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BaseKeyboardActionSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Default/BaseMouseInputActionSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BaseMouseInputActionSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_1_4" id="__nav_4_2_6_1_1_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Extensions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            Extensions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Extensions/ButtonGroupExtensions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ButtonGroupExtensions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_1_5" id="__nav_4_2_6_1_1_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Groups
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Groups
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/ActionsSet/Groups/ButtonActionGroup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ButtonActionGroup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_2" id="__nav_4_2_6_1_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Binding
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            Binding
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/ActionBinding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionBinding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/BoolActionBinding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BoolActionBinding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/FloatActionBinding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FloatActionBinding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/Vector2ActionBinding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vector2ActionBinding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_2_5" id="__nav_4_2_6_1_2_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Builders
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Builders
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/Builders/BindingBuilder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BindingBuilder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_2_6" id="__nav_4_2_6_1_2_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Extensions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            Extensions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/Extensions/BoolBindingExtensions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BoolBindingExtensions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/Extensions/FloatBindingExtensions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FloatBindingExtensions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Binding/Extensions/Vector2BindingExtensions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vector2BindingExtensions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_3" id="__nav_4_2_6_1_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Core
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            Core
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/ActionResult/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionResult
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/BindingsRegistry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BindingsRegistry
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/InputAction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InputAction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/UPSInput/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSInput
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_3_5" id="__nav_4_2_6_1_3_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Enums
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            Enums
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/ButtonTrigger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ButtonTrigger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/DeviceType/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceType
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/Gamepad1DAxis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gamepad1DAxis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/Gamepad2DAxis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gamepad2DAxis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/GamepadAction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadAction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/GamepadButton/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadButton
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/GamepadType/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadType
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/Keyboard2DAxis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard2DAxis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/KeyboardKey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    KeyboardKey
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/Mouse1DAxis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse1DAxis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/Mouse2DAxis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse2DAxis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Core/Enums/MouseButton/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MouseButton
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_4" id="__nav_4_2_6_1_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Definitions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            Definitions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Definitions/BoolActionDefinition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BoolActionDefinition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Definitions/FloatActionDefinition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FloatActionDefinition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Definitions/Vector2ActionDefinition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vector2ActionDefinition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_5" id="__nav_4_2_6_1_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Glyphs
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Glyphs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/GamepadIconsSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadIconsSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/GlyphProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GlyphProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/KeyboardIconsSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    KeyboardIconsSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/MouseIconsSet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MouseIconsSet
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_5_5" id="__nav_4_2_6_1_5_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Abstractions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Abstractions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/Abstractions/IGlyphProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IGlyphProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/Abstractions/IGlyphSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IGlyphSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_5_6" id="__nav_4_2_6_1_5_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Enums
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Enums
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/Enums/GamepadGlyph/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadGlyph
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/Enums/KeyboardGlyph/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    KeyboardGlyph
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Glyphs/Enums/MouseGlyph/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MouseGlyph
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_6" id="__nav_4_2_6_1_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Players
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            Players
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/GamepadPressResult/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadPressResult
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/IGamepadAssignment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IGamepadAssignment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/IGamepadMatcher/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IGamepadMatcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/InputPlayer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InputPlayer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/InputPlayersSettings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InputPlayersSettings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/LocalPlayers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LocalPlayers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Players/PlayerJoinRule/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayerJoinRule
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_7" id="__nav_4_2_6_1_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Processors
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_7">
+            <span class="md-nav__icon md-icon"></span>
+            Processors
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/DeadzoneVector2Processor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeadzoneVector2Processor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/DelayVector2Processor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DelayVector2Processor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/InvertBoolProcessor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InvertBoolProcessor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/InvertFloatProcessor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InvertFloatProcessor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/InvertXVector2Processor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InvertXVector2Processor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/InvertYVector2Processor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    InvertYVector2Processor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_7_7" id="__nav_4_2_6_1_7_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Abstractions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            Abstractions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Processors/Abstractions/IProcessor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IProcessor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_8" id="__nav_4_2_6_1_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Provider
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_8">
+            <span class="md-nav__icon md-icon"></span>
+            Provider
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Provider/GamepadSupport/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadSupport
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_8_2" id="__nav_4_2_6_1_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Abstractions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            Abstractions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Provider/Abstractions/IInputProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IInputProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_8_3" id="__nav_4_2_6_1_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    NewInputSystem
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            NewInputSystem
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Provider/NewInputSystem/FollowActiveGamepad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FollowActiveGamepad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Provider/NewInputSystem/NewUnityInputProvider/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NewUnityInputProvider
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_9" id="__nav_4_2_6_1_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Sources
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_6_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_9">
+            <span class="md-nav__icon md-icon"></span>
+            Sources
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_9_1" id="__nav_4_2_6_1_9_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Abstractions
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            Abstractions
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Abstractions/IInputSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IInputSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_9_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_9_2" id="__nav_4_2_6_1_9_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Gamepad
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            Gamepad
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Gamepad/Gamepad1DAxisSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gamepad1DAxisSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Gamepad/Gamepad2DAxisSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gamepad2DAxisSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Gamepad/GamepadActionSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadActionSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Gamepad/GamepadButtonSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadButtonSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_9_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_9_3" id="__nav_4_2_6_1_9_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Keyboard
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            Keyboard
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Keyboard/Keyboard2DAxisSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard2DAxisSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Keyboard/KeyboardButtonSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    KeyboardButtonSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_1_9_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_1_9_4" id="__nav_4_2_6_1_9_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Mouse
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_4_2_6_1_9_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_1_9_4">
+            <span class="md-nav__icon md-icon"></span>
+            Mouse
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Mouse/Mouse1DAxisSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse1DAxisSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Mouse/Mouse2DAxisSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse2DAxisSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Input/Runtime/Sources/Mouse/MouseButtonSource/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MouseButtonSource
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7" id="__nav_4_2_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Saves
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            Saves
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1" id="__nav_4_2_7_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            Runtime
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1_1" id="__nav_4_2_7_1_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Core
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_7_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            Core
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/AutoSaver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AutoSaver
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/IFactory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IFactory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/ISaverEvents/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ISaverEvents
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/SaveItem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SaveItem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/Saver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Saver
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/SerializableSave/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SerializableSave
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/SerializatorFactory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SerializatorFactory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/UPSPlayerPrefs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSPlayerPrefs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Core/UPSSaves/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSSaves
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1_2" id="__nav_4_2_7_1_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    ErrorHandling
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_7_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            ErrorHandling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/ErrorHandling/ErrorHandler/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ErrorHandler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1_3" id="__nav_4_2_7_1_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    FileSystems
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_7_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            FileSystems
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/FileSystems/FileEntry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FileEntry
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/FileSystems/IFileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IFileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/FileSystems/IReader/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IReader
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/FileSystems/IWriter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IWriter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1_4" id="__nav_4_2_7_1_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Serialization
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_7_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            Serialization
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Serialization/ISerializator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ISerializator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Serialization/JsonSerializator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JsonSerializator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_1_5" id="__nav_4_2_7_1_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_7_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Settings
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Saves/Runtime/Settings/SavesSettings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SavesSettings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_8" id="__nav_4_2_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Startup
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            Startup
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/BootScreenAnimations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BootScreenAnimations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/StartupSettings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    StartupSettings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/UPSBootScreen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSBootScreen
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/UPSInitializeAwaiter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSInitializeAwaiter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/UPSStartGate/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSStartGate
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Startup/UPSStartGateScreen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSStartGateScreen
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9" id="__nav_4_2_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    UI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            UI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9_1" id="__nav_4_2_9_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            Runtime
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActionButtonElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionButtonElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActionScrollViewElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionScrollViewElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActionScrollbarElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionScrollbarElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActionSliderElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionSliderElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActionToggleElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActionToggleElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/ActivateLayerTrigger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActivateLayerTrigger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/Layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Layer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/LayerNavigation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LayerNavigation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/LayerNavigator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LayerNavigator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/Transition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Transition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/UIElement/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UIElement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/UILayersManager/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UILayersManager
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9_1_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9_1_13" id="__nav_4_2_9_1_13_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    DeviceLayout
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_9_1_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9_1_13">
+            <span class="md-nav__icon md-icon"></span>
+            DeviceLayout
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/DeviceLayoutActions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceLayoutActions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/DeviceLayoutListView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceLayoutListView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/DeviceLayoutRowView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceLayoutRowView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/DeviceLayoutView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceLayoutView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/DeviceLayoutViewBase/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DeviceLayoutViewBase
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/GamepadLayoutView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GamepadLayoutView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/KeyboardLayoutView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    KeyboardLayoutView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/LayoutSide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LayoutSide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/LineRouter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LineRouter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/MouseLayoutView/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MouseLayoutView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/SidesLineRouter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SidesLineRouter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/UIPolyline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UIPolyline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/DeviceLayout/UnderlineLineRouter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UnderlineLineRouter
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9_1_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9_1_14" id="__nav_4_2_9_1_14_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Enums
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_2_9_1_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9_1_14">
+            <span class="md-nav__icon md-icon"></span>
+            Enums
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/Enums/Corner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Corner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/Enums/FindType/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FindType
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/UI/Runtime/Enums/TriggerType/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TriggerType
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_10" id="__nav_4_2_10_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Utils
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            Utils
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Utils/UPSLogger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UPSLogger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_11" id="__nav_4_2_11_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Validator
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            Validator
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Validator/UpscaleSDKBuildValidator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UpscaleSDKBuildValidator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Validator/UpscaleSDKValidationMenu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UpscaleSDKValidationMenu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Validator/UpscaleSDKValidatorRunner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UpscaleSDKValidatorRunner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Validator/ValidationResult/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ValidationResult
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Core/Validator/Validator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Platform
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            Platform
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_1" id="__nav_4_3_1_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Desktop
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Desktop
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Desktop/DesktopFileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DesktopFileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Desktop/DesktopPlatform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DesktopPlatform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Desktop/DesktopSavesMenu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DesktopSavesMenu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Desktop/DesktopValidator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DesktopValidator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2" id="__nav_4_3_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    PS4
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            PS4
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/PS4Validator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS4Validator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_2" id="__nav_4_3_2_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    App
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            App
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/App/AppData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AppData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/App/AppInitializator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AppInitializator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_3" id="__nav_4_3_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Common
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Common
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Common/MainUpdater/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MainUpdater
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Common/PS4GamepadSupport/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS4GamepadSupport
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Common/PS4Platform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS4Platform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_4" id="__nav_4_3_2_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    DependencyManagement
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            DependencyManagement
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/DependencyManagement/IDependency/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IDependency
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_5" id="__nav_4_3_2_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Saves
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Saves
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Saves/PS4FileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS4FileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Saves/ReadFileRequest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ReadFileRequest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Saves/ReadFileResponse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ReadFileResponse
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Saves/WriteFileRequest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WriteFileRequest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/Saves/WriteFileResponse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WriteFileResponse
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_6" id="__nav_4_3_2_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    TrophiesManagement
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            TrophiesManagement
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/TrophiesManagement/Ps4Trophies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ps4Trophies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2_7" id="__nav_4_3_2_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    User
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            User
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS4/User/UserData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UserData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3" id="__nav_4_3_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    PS5
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            PS5
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/PS5Validator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS5Validator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_2" id="__nav_4_3_3_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    App
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            App
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/App/AppData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AppData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/App/AppInitializer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AppInitializer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_3" id="__nav_4_3_3_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Common
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Common
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Common/MainThreadDispatcher/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MainThreadDispatcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Common/PS5GamepadSupport/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS5GamepadSupport
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Common/PS5Platform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS5Platform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Common/PSNAsyncRequestExtensions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PSNAsyncRequestExtensions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_4" id="__nav_4_3_3_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    DependencyManagement
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            DependencyManagement
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/DependencyManagement/IDependency/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IDependency
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_5" id="__nav_4_3_3_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Saves
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            Saves
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/EnumerateFileResponse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    EnumerateFileResponse
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/EnumerateFilesRequest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    EnumerateFilesRequest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/PS5FileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PS5FileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/ReadFileRequest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ReadFileRequest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/ReadFileResponse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ReadFileResponse
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/WriteFileRequest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WriteFileRequest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Saves/WriteFileResponse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WriteFileResponse
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_6" id="__nav_4_3_3_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Users
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_3_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Users
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/UserData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UserData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/UserInitializer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UserInitializer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_6_3" id="__nav_4_3_3_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Activities
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_3_3_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Activities
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/Activities/ActivityResult/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ActivityResult
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/Activities/Ps5Activities/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ps5Activities
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3_6_4" id="__nav_4_3_3_6_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Trophies
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_3_3_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            Trophies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/Trophies/Ps5Trophies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ps5Trophies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/Trophies/TrophiesData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TrophiesData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/PS5/Users/Trophies/Trophy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trophy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_4" id="__nav_4_3_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Switch
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Switch
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Switch/SwitchFileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwitchFileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Switch/SwitchGamepadSupport/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwitchGamepadSupport
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Switch/SwitchPlatform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwitchPlatform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Switch/SwitchValidator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwitchValidator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_5" id="__nav_4_3_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Xbox
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            Xbox
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxAchievements/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxAchievements
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxData/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxData
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxFileSystem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxFileSystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxGamepadSupport/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxGamepadSupport
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxPlatform/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxPlatform
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/Platform/Xbox/XboxValidator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XboxValidator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Features
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-player-max-players-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single player (Max Players = 1)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-players-max-players-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Several players (Max Players &gt; 1)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Join rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#players-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Players API
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Players API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removing-a-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      Removing a player
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-player-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per-player input
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Per-player input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#action-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Action sets
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      Static API
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controller-model-and-face-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      Controller model and face buttons
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#every-player-at-once-inputplayerany" class="md-nav__link">
+    <span class="md-ellipsis">
+      Every player at once - InputPlayer.Any
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vibration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gamepad-loss-and-reconnection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gamepad loss and reconnection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Menus
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glyphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Glyphs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accounts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<div style="text-align: justify;">
+<h1 id="local-multiplayer">Local Multiplayer<a class="headerlink" href="#local-multiplayer" title="Permanent link">&para;</a></h1>
+<p>The Input module supports up to eight local players on one device, each with their own gamepad. Players join by pressing a button on a free gamepad, can lose their gamepad and get it back, and read input through the same action sets and bindings as a single-player game - one set per player.</p>
+<p>Local players are bound to <strong>gamepads</strong>, not to console user accounts. The user signed in when the game started owns the saves and achievements; other players have no account of their own.</p>
+<h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Up to eight players</strong> - set <strong>Max Players</strong> in the SDK configuration; <code>1</code> keeps single-player behavior</li>
+<li><strong>Join rules</strong> - ignore free gamepads, let them join as new players, or hand them to a player who lost a gamepad first</li>
+<li><strong>Per-player bindings</strong> - <code>InputActionsSet&lt;T&gt;.For(player)</code>, <code>BindingBuilder.ForPlayer()</code>, and a <code>player</code> parameter on the static <code>UPSInput</code> API</li>
+<li><strong>Shared UI input</strong> - <code>InputPlayer.Any</code> reads every player at once; the UI module's menus follow <strong>Ui Input</strong>: every player, or only the first</li>
+<li><strong>Per-player vibration</strong> - each player's gamepad rumbles on its own</li>
+<li><strong>Gamepad loss and reconnection</strong> - a player whose gamepad disconnects waits while the others keep playing, and gets the same controller back</li>
+<li><strong>Switch support</strong> - controllers that reconnect as a new device, and Joy-Cons moving between handheld and docked play</li>
+</ul>
+<figure>
+  <img alt="Local multiplayer sample" src="../../../images/samples/local-multiplayer-sample.gif" />
+</figure>
+<hr />
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>Open the SDK configuration (<code>Assets/Resources/UpscaleSDK/Config.asset</code>) and set the fields under <strong>Input → Input Players</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max Players</td>
+<td><code>1</code></td>
+<td>Local players the game allows at once, from <code>1</code> to <code>8</code></td>
+</tr>
+<tr>
+<td>Join Rule</td>
+<td><code>Ignore</code></td>
+<td>What a button press on a gamepad that belongs to no player does. Used only when <strong>Max Players</strong> is greater than <code>1</code></td>
+</tr>
+<tr>
+<td>Ui Input</td>
+<td><code>AllPlayers</code></td>
+<td>Whose input the UI module's components read: <code>AllPlayers</code> or <code>FirstPlayer</code>. See <a href="#menus">Menus</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Nintendo Switch</p>
+<p>Set <strong>Player Settings → Supported Npad Count</strong> to the same value as <strong>Max Players</strong>. The validator reports a mismatch. See <a href="../../Platform/Switch/">Platform → Nintendo Switch</a>.</p>
+</div>
+<h3 id="single-player-max-players-1">Single player (Max Players = 1)<a class="headerlink" href="#single-player-max-players-1" title="Permanent link">&para;</a></h3>
+<p>With one player nothing is tracked, and the module behaves as in SDK 0.1: player 0 is the only player and plays with whichever gamepad was used last, so any connected gamepad drives the game. The player index is ignored for gamepad input, the join rule is not used, and the player events never fire.</p>
+<h3 id="several-players-max-players-1">Several players (Max Players &gt; 1)<a class="headerlink" href="#several-players-max-players-1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Player 0 always exists.</strong> It has no gamepad until a button is pressed on any gamepad; that gamepad becomes player 0's, and the press counts as normal input. Until then player 0 reads only the keyboard and mouse.</li>
+<li><strong>Other players join</strong> by pressing a button on a gamepad that belongs to nobody, according to the <strong>Join Rule</strong>. A new player gets the lowest free index.</li>
+<li><strong>Only buttons count.</strong> Face buttons, shoulders, triggers, stick clicks, D-pad, Start, and Select join or claim a gamepad; stick movement never does, so a drifting stick on an idle gamepad can't join.</li>
+<li><strong>The joining press is swallowed.</strong> The press that made a player join, or handed a gamepad to a waiting player, reaches no binding - not its <code>Press</code>, <code>Hold</code>, or <code>Release</code> - until all buttons on that gamepad are released.</li>
+<li><strong>Keyboard and mouse belong to player 0.</strong> Keyboard and mouse sources of bindings for other players never fire.</li>
+</ul>
+<p>Player indices start at <code>0</code>. When you show them to players, add one ("Player 1" is index <code>0</code>).</p>
+<hr />
+<h2 id="join-rules">Join rules<a class="headerlink" href="#join-rules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th><code>PlayerJoinRule</code></th>
+<th>A press on a free gamepad...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ignore</code></td>
+<td>...does nothing. Only player 0 takes a gamepad, while it has none</td>
+</tr>
+<tr>
+<td><code>JoinAsNewPlayer</code></td>
+<td>...adds a new player with that gamepad, up to <strong>Max Players</strong></td>
+</tr>
+<tr>
+<td><code>ReplaceWaitingPlayerFirst</code></td>
+<td>...goes to the player that has been waiting for a gamepad the longest. If nobody waits, a new player joins</td>
+</tr>
+</tbody>
+</table>
+<p>When every player slot is taken, presses on free gamepads are ignored.</p>
+<p>The configured rule is only the starting value. Change it at runtime - for example, allow joining only while a lobby screen is open:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnLobbyOpened</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">JoinRule</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlayerJoinRule</span><span class="p">.</span><span class="n">JoinAsNewPlayer</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnLobbyClosed</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">JoinRule</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlayerJoinRule</span><span class="p">.</span><span class="n">Ignore</span><span class="p">;</span>
+</span></code></pre></div>
+<hr />
+<h2 id="players-api">Players API<a class="headerlink" href="#players-api" title="Permanent link">&para;</a></h2>
+<p><code>UPSInput.Players</code> returns the <code>LocalPlayers</code> object. It is <code>null</code> until the input module is initialized.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">LocalPlayers</span><span class="w"> </span><span class="n">players</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">MaxPlayers</span><span class="p">;</span><span class="w">             </span><span class="c1">// from the configuration</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">bool</span><span class="w"> </span><span class="n">multiplayer</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">IsMultiplayer</span><span class="p">;</span><span class="w">          </span><span class="c1">// MaxPlayers &gt; 1</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kt">bool</span><span class="w"> </span><span class="n">active</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">IsPlayerActive</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">      </span><span class="c1">// has player 1 joined?</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kt">bool</span><span class="w"> </span><span class="n">waiting</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">IsWaitingForGamepad</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// has player 1 lost its gamepad?</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">activePlayers</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">GetActivePlayers</span><span class="p">();</span><span class="w">            </span><span class="c1">// ascending, player 0 included</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">waitingPlayers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">players</span><span class="p">.</span><span class="n">GetPlayersWaitingForGamepad</span><span class="p">();</span><span class="w"> </span><span class="c1">// longest-waiting first</span>
+</span></code></pre></div>
+<p><code>GetActivePlayers()</code> and <code>GetPlayersWaitingForGamepad()</code> reuse one list between calls. Copy it if you need to keep it.</p>
+<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnPlayerJoined(int player)</code></td>
+<td>A new player joined with a gamepad</td>
+</tr>
+<tr>
+<td><code>OnPlayerLeft(int player)</code></td>
+<td>A player was removed with <code>RemovePlayer</code></td>
+</tr>
+<tr>
+<td><code>OnPlayerGamepadLost(int player)</code></td>
+<td>A player's gamepad disconnected. The player stays active and waits</td>
+</tr>
+<tr>
+<td><code>OnPlayerGamepadRegained(int player)</code></td>
+<td>A waiting player has a gamepad again</td>
+</tr>
+</tbody>
+</table>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnEnable</span><span class="p">()</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">OnPlayerJoined</span><span class="w">      </span><span class="o">+=</span><span class="w"> </span><span class="n">ShowPlayerCard</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">OnPlayerGamepadLost</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ShowReconnectPrompt</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnDisable</span><span class="p">()</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">{</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">OnPlayerJoined</span><span class="w">      </span><span class="o">-=</span><span class="w"> </span><span class="n">ShowPlayerCard</span><span class="p">;</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">OnPlayerGamepadLost</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">ShowReconnectPrompt</span><span class="p">;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="removing-a-player">Removing a player<a class="headerlink" href="#removing-a-player" title="Permanent link">&para;</a></h3>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">RemovePlayer</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>RemovePlayer</code> stops the player's vibration, frees its gamepad, and raises <code>OnPlayerLeft</code>. Player 0 can never be removed; the call returns <code>false</code> for it and for players that are not active. The freed index is reused by the next player who joins.</p>
+<p>The player's bindings stay registered. Either deactivate the player's action sets while the slot is empty and activate them again when someone joins:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">PlayerInputActionSet</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">Deactivate</span><span class="p">();</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1">// later, in OnPlayerJoined(2):</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">PlayerInputActionSet</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">Activate</span><span class="p">();</span>
+</span></code></pre></div>
+<p>or dispose them. A disposed set reads no input any more; the next <code>For(2)</code> creates a new set with fresh bindings. Don't keep references to a disposed set - get the set through <code>For(player)</code> again.</p>
+<hr />
+<h2 id="per-player-input">Per-player input<a class="headerlink" href="#per-player-input" title="Permanent link">&para;</a></h2>
+<p>Everything that reads input takes a player index. The default is <code>InputPlayer.First</code> (player 0), so single-player code needs no changes.</p>
+<h3 id="action-sets">Action sets<a class="headerlink" href="#action-sets" title="Permanent link">&para;</a></h3>
+<p><code>Instance</code> is the set of player 0. <code>For(player)</code> returns the set of any other player, creating its bindings on first use:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">MaxPlayers</span><span class="p">;</span><span class="w"> </span><span class="n">player</span><span class="o">++</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">{</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">Vector2</span><span class="w"> </span><span class="n">move</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">PlayerInputActionSet</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">player</span><span class="p">).</span><span class="n">Move</span><span class="p">.</span><span class="n">Read</span><span class="p">();</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">interact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlayerInputActionSet</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">player</span><span class="p">).</span><span class="n">Interact</span><span class="p">.</span><span class="n">Read</span><span class="p">();</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>PlayerInputActionSet</code> is the custom set from <a href="../Input/#custom-action-sets">Input → Custom action sets</a>; its <code>Initialize</code> needs no changes - the builder binds every action to the set's player.</p>
+<p>The same works for the pre-made sets: <code>BaseGamepadActionSet.For(1).South.Press</code>. The <code>Player</code> property of a set tells which player it reads.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Always create sets through <code>Instance</code> or <code>For(player)</code>. A set created with <code>new</code> registers no bindings.</p>
+</div>
+<h3 id="static-api">Static API<a class="headerlink" href="#static-api" title="Permanent link">&para;</a></h3>
+<p>Bindings are keyed by name <strong>and</strong> player, so the same action name can be bound once per player:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Players</span><span class="p">.</span><span class="n">MaxPlayers</span><span class="p">;</span><span class="w"> </span><span class="n">player</span><span class="o">++</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">{</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">BindAsBool</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="p">.</span><span class="n">ForPlayer</span><span class="p">(</span><span class="n">player</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="p">.</span><span class="n">ToButton</span><span class="p">(</span><span class="n">GamepadButton</span><span class="p">.</span><span class="n">ButtonSouth</span><span class="p">,</span><span class="w"> </span><span class="n">ButtonTrigger</span><span class="p">.</span><span class="n">Press</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">            </span><span class="p">.</span><span class="n">Complete</span><span class="p">();</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">}</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">Subscribe</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">,</span><span class="w"> </span><span class="n">OnPlayer2Jump</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">Unsubscribe</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">,</span><span class="w"> </span><span class="n">OnPlayer2Jump</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="kt">bool</span><span class="w"> </span><span class="n">jumping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span><span class="n">Value</span><span class="p">;</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">SetActionState</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">Unbind</span><span class="p">(</span><span class="s">"Jump"</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Without <code>ForPlayer</code>, a binding reads player 0.</p>
+<h3 id="controller-model-and-face-buttons">Controller model and face buttons<a class="headerlink" href="#controller-model-and-face-buttons" title="Permanent link">&para;</a></h3>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">GamepadType</span><span class="w"> </span><span class="n">pad</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">GetGamepadType</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// player 1's controller model</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">GamepadButton</span><span class="w"> </span><span class="n">accept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">GetConfirmButton</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">GamepadButton</span><span class="w"> </span><span class="n">back</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">UPSInput</span><span class="p">.</span><span class="n">GetCancelButton</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></code></pre></div>
+<p>The semantic actions <code>Apply</code>, <code>Cancel</code>, <code>Base</code>, and <code>Extra</code> follow each player's own controller: if player 0 has an Xbox controller and player 1 a Switch Pro Controller, <code>Apply</code> is the south button for player 0 and the east button for player 1. See <a href="../Input/#cross-platform-action-mapping">Input → Cross-platform action mapping</a>.</p>
+<p>Player 0 without a gamepad reports the model of the gamepad used last, so prompts show something sensible before anyone pressed a button.</p>
+<h3 id="every-player-at-once-inputplayerany">Every player at once - <code>InputPlayer.Any</code><a class="headerlink" href="#every-player-at-once-inputplayerany" title="Permanent link">&para;</a></h3>
+<p><code>InputPlayer.Any</code> reads all active players together. Use it for shared UI that anyone may drive, such as a pause menu:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">anyoneConfirmed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BaseGamepadActionSet</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">InputPlayer</span><span class="p">.</span><span class="n">Any</span><span class="p">).</span><span class="n">Apply</span><span class="p">.</span><span class="n">Press</span><span class="p">.</span><span class="n">Read</span><span class="p">();</span>
+</span></code></pre></div>
+<ul>
+<li>Buttons are combined: the action fires if it fires for any player.</li>
+<li>Axes take the strongest value: the stick pushed furthest wins.</li>
+<li>Keyboard and mouse are included.</li>
+<li><code>GetGamepadType(InputPlayer.Any)</code> returns player 0's model.</li>
+</ul>
+<hr />
+<h2 id="vibration">Vibration<a class="headerlink" href="#vibration" title="Permanent link">&para;</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">SetGamepadVibration</span><span class="p">(</span><span class="mf">0.7f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7f</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// player 1's gamepad only</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">StopGamepadVibration</span><span class="p">(</span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">UPSInput</span><span class="p">.</span><span class="n">StopGamepadVibration</span><span class="p">(</span><span class="n">InputPlayer</span><span class="p">.</span><span class="n">Any</span><span class="p">);</span><span class="w">      </span><span class="c1">// everyone</span>
+</span></code></pre></div>
+<p>A waiting player has no gamepad to rumble. Removing a player stops its vibration.</p>
+<hr />
+<h2 id="gamepad-loss-and-reconnection">Gamepad loss and reconnection<a class="headerlink" href="#gamepad-loss-and-reconnection" title="Permanent link">&para;</a></h2>
+<p>When a player's gamepad disconnects, the player stays active and starts waiting for it (<code>OnPlayerGamepadLost</code>). The other players keep playing. A waiting player reads no gamepad input; player 0 still reads the keyboard and mouse.</p>
+<p>The player gets a gamepad back (<code>OnPlayerGamepadRegained</code>) when:</p>
+<ul>
+<li><strong>the same gamepad reconnects</strong> - or a button is pressed on it;</li>
+<li><strong>with <code>ReplaceWaitingPlayerFirst</code></strong>, a button is pressed on any free gamepad. The longest-waiting player gets it, and the press is swallowed.</li>
+</ul>
+<p>With <code>Ignore</code> and <code>JoinAsNewPlayer</code>, a waiting player can only get its own gamepad back.</p>
+<p>What counts as "the same gamepad" depends on the platform:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Same gamepad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop, Xbox, PlayStation</td>
+<td>The same Input System device. Unity keeps a device's id when it reconnects</td>
+</tr>
+<tr>
+<td>Nintendo Switch</td>
+<td>The same npad (Player 1-8 or Handheld). A controller that reconnects comes back as a new Input System device, but the system gives it its npad again</td>
+</tr>
+<tr>
+<td>Nintendo Switch, Joy-Cons</td>
+<td>Joy-Cons taken off the console (Handheld) come back as Player 1, and the other way round; the waiting player gets them back</td>
+</tr>
+</tbody>
+</table>
+<p>On Switch, every npad is a separate gamepad: a Pro Controller on Player 1 next to Joy-Cons in handheld mode are two gamepads for two players.</p>
+<hr />
+<h2 id="menus">Menus<a class="headerlink" href="#menus" title="Permanent link">&para;</a></h2>
+<p>The <a href="../UI/">UI module</a> components - <code>LayerNavigator</code>, <code>ActionButtonElement</code>, and the other elements - read the players set in <strong>Ui Input</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Ui Input</th>
+<th>Who drives the menus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AllPlayers</code> (default)</td>
+<td>Every active player's gamepad, plus the keyboard and mouse</td>
+</tr>
+<tr>
+<td><code>FirstPlayer</code></td>
+<td>Player 0's gamepad, plus the keyboard and mouse</td>
+</tr>
+</tbody>
+</table>
+<p>With one player both values behave the same. The setting is read when a component starts, so change it in the configuration, not at runtime.</p>
+<p>The press that makes a player join never reaches a menu: with <code>AllPlayers</code>, joining doesn't click the focused button or move the focus.</p>
+<p>Action definitions you build in code take a player too: <code>definition.Build()</code> reads the first player, <code>definition.Build(player)</code> the given one, and <code>definition.Build(InputPlayer.Any)</code> every player. <code>UPSInput.UIPlayer</code> returns the player index that matches <strong>Ui Input</strong>.</p>
+<hr />
+<h2 id="glyphs">Glyphs<a class="headerlink" href="#glyphs" title="Permanent link">&para;</a></h2>
+<p>Glyphs always show the <strong>main controller</strong>:</p>
+<ul>
+<li>With one player, the gamepad used last.</li>
+<li>With several players, player 0's gamepad - or, before player 0 pressed a button, the gamepad used last.</li>
+</ul>
+<p>This applies to <code>TryGetGlyph()</code>, glyph lookup from action definitions, the UI element icons, and the <a href="../UI/#device-layouts">device layouts</a>. Players with another controller model see the main controller's icons, even though their buttons work by their own model. For example, with player 0 on an Xbox controller and player 1 on a Switch Pro Controller, a menu shows the Xbox <strong>A</strong> icon for <code>Apply</code>, and player 1 confirms with their own <strong>A</strong> (the east button).</p>
+<p>On PS4, PS5, and Xbox every player has the same controller model, so this only matters on Desktop and on Switch (Pro Controller next to Joy-Cons).</p>
+<hr />
+<h2 id="accounts">Accounts<a class="headerlink" href="#accounts" title="Permanent link">&para;</a></h2>
+<p>Local players have no accounts of their own: saves and achievements belong to the user signed in at startup.</p>
+<hr />
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../Input/">Input</a> - action sets, bindings, and glyphs</li>
+<li><a href="../../../samples/input/#local-multiplayer">Sample → Local multiplayer</a> - one panel per player, joining, vibration, gamepad loss</li>
+<li><a href="../../../api/Core/Input/Runtime/Players/LocalPlayers/">API → LocalPlayers</a> - generated reference</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 21:35:41 UTC"><span class="timeago" datetime="2026-12-08T21:35:41+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 21:35:41 UTC">2026-12-08</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; UpscaleSDK
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "stable", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+        <script src="../../../js/timeago.min.js"></script>
+      
+        <script src="../../../js/timeago_mkdocs_material.js"></script>
+      
+    
+  </body>
+</html>
